@@ -1,0 +1,182 @@
+.fn-workspace {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    position: relative;
+    overflow: clip;
+    min-height: 0;
+}
+.fn-workspace > * { min-width: 0; min-height: 0; }
+.fn-workspace-center > .fn-panel-edges[hidden] { display: none; }
+.fn-toolbar, .fn-toolbar-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+:is(.fn-toolbar, .fn-toolbar-group) > button.d-btn {
+    flex: none;
+    height: var(--fn-tool-height, 32px);
+    min-height: var(--fn-tool-height, 32px);
+    white-space: nowrap;
+}
+.fn-workspace > .fn-workspace-center { position: relative; }
+.fn-workspace-center > .fn-panel-edges {
+    position: absolute;
+    z-index: 7;
+    inset-inline: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    pointer-events: none;
+}
+.fn-workspace-center > .fn-panel-edges button { pointer-events: auto; }
+
+.fn-workspace > :is(.fn-workspace-left, .fn-workspace-right) {
+    --slide-out: -100%;
+    transition: transform var(--fn-panel-time, 210ms) var(--d-ease), visibility 0s;
+}
+
+.fn-workspace > .fn-workspace-right {
+    --slide-out: 100%;
+}
+
+.fn-workspace > :is(.fn-workspace-left, .fn-workspace-right)[aria-hidden="true"] {
+    transform: translateX(var(--slide-out));
+    visibility: hidden;
+    interactivity: inert;
+    pointer-events: none;
+    transition-delay: 0s, var(--fn-panel-time, 210ms);
+}
+
+@media (width > 960px) {
+    /* Each outer margin moves its panel and releases the same width to the canvas. */
+    .fn-workspace > :is(.fn-workspace-left, .fn-workspace-right) {
+        position: relative;
+        z-index: 5;
+        transition-property: margin-left, margin-right, visibility;
+        transition-duration: var(--fn-panel-time, 210ms), var(--fn-panel-time, 210ms), 0s;
+        transition-timing-function: var(--d-ease);
+    }
+    .fn-workspace > :is(.fn-workspace-left, .fn-workspace-right)[aria-hidden="true"] {
+        transform: none;
+        transition-delay: 0s, 0s, var(--fn-panel-time, 210ms);
+    }
+    .fn-workspace > .fn-workspace-left { width: var(--fn-left-width, 244px); justify-self: start; }
+    .fn-workspace > .fn-workspace-right { width: var(--fn-right-width, 338px); justify-self: end; }
+    .fn-workspace > .fn-workspace-left[aria-hidden="true"] { margin-left: calc(-1 * var(--fn-left-width, 244px)); }
+    .fn-workspace > .fn-workspace-right[aria-hidden="true"] { margin-right: calc(-1 * var(--fn-right-width, 338px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fn-workspace > :is(.fn-workspace-left, .fn-workspace-right)[aria-hidden] { transition: none; }
+}
+
+@media (max-width: 960px) {
+    .fn-workspace {
+        --fn-drawer-width: min(320px, 88%, calc(100% - 56px));
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .fn-workspace > .fn-workspace-center {
+        height: 100%;
+        width: 100%;
+    }
+
+    .fn-panel-edges:has([data-panel="left"][aria-expanded="true"]) {
+        left: var(--fn-drawer-width);
+    }
+    .fn-panel-edges:has([data-panel="right"][aria-expanded="true"]) {
+        right: var(--fn-drawer-width);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .fn-workspace-center > .fn-panel-edges {
+            transition: left var(--fn-panel-time, 210ms) var(--d-ease), right var(--fn-panel-time, 210ms) var(--d-ease);
+        }
+    }
+
+    .fn-workspace > .fn-workspace-left,
+    .fn-workspace > .fn-workspace-right {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 6;
+        width: var(--fn-drawer-width);
+        box-shadow: var(--fn-drawer-shadow, 0 8px 30px #10121566);
+    }
+
+    .fn-workspace > .fn-workspace-left {
+        left: 0;
+    }
+
+    .fn-workspace > .fn-workspace-right {
+        right: 0;
+    }
+
+}
+
+.fn-workspace-center > .fn-panel-edges {
+    background: transparent;
+}
+
+.fn-workspace .fn-panel-edges .fn-panel-edge {
+    --arrow-direction: 1;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 84px;
+    padding: 0;
+    border: 0;
+    color: var(--d-text);
+    background: linear-gradient(to bottom, transparent,
+        color-mix(in srgb, var(--fn-panel) 78%, transparent) 28% 72%, transparent);
+    opacity: 0.12;
+    transition: opacity 340ms ease-in-out, color 160ms ease;
+}
+
+.fn-workspace .fn-panel-edges[data-near="left"] [data-panel="left"],
+.fn-workspace .fn-panel-edges[data-near="right"] [data-panel="right"] {
+    opacity: 0.78;
+}
+
+@media (hover: none) {
+    .fn-workspace .fn-panel-edges .fn-panel-edge {
+        opacity: 0.44;
+    }
+}
+
+.fn-workspace .fn-panel-edges .fn-panel-edge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 1.5px 1.5px 0 0;
+    transform: scaleX(var(--arrow-direction)) rotate(45deg);
+    transition: translate 160ms var(--d-ease);
+}
+
+.fn-workspace .fn-panel-edges [data-panel="left"][aria-expanded="true"],
+.fn-workspace .fn-panel-edges [data-panel="right"][aria-expanded="false"] {
+    --arrow-direction: -1;
+}
+
+.fn-workspace .fn-panel-edges .fn-panel-edge:is(:hover, :focus-visible) {
+    opacity: 1;
+    color: var(--fn-gold);
+}
+
+.fn-workspace .fn-panel-edges .fn-panel-edge:is(:hover, :focus-visible)::before {
+    translate: calc(3px * var(--arrow-direction)) 0;
+}
+
+.fn-workspace .fn-panel-edges .fn-panel-edge:focus-visible {
+    outline: 1px solid var(--fn-gold);
+    outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fn-workspace .fn-panel-edge, .fn-workspace .fn-panel-edge::before { transition: none; }
+}

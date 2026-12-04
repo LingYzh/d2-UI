@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <title>FrameNote</title>
+    <g fill="#ae8750">
+        <path d="M6 15 17 4h40l-8 9H21l-6 6v7h27l-8 9H15v16l-9 9z"/>
+        <path d="m49 21 9-10v33L42 60H22l8-9h8V39h11z"/>
+    </g>
+</svg>

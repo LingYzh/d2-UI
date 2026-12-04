@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Destiny UI · 基础排版与交互规范
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--d-bg-void);
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--d-bg-void);
+    color: var(--d-text);
+    font: 400 14px/1.42 var(--d-font-sans);
+    letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+}
+
+.d-root {
+    position: relative;
+    isolation: isolate;
+    color: var(--d-text);
+    font-family: var(--d-font-sans);
+    user-select: none;
+}
+
+.d-root button,
+.d-root input,
+.d-root select {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+}
+
+.d-root button {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    cursor: inherit;
+}
+
+.d-root button:focus-visible,
+.d-root [tabindex]:focus-visible {
+    outline: 1px solid var(--d-hairline-focus);
+    outline-offset: 3px;
+}
+
+.d-root kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border: 1px solid rgba(235, 236, 228, 0.56);
+    border-radius: 2px;
+    background: rgba(16, 20, 26, 0.6);
+    font: 500 10px/1 var(--d-font-sans);
+    color: var(--d-text);
+    letter-spacing: 0.04em;
+}
+
+.d-root svg {
+    display: block;
+}
+
+/* 指针模式控制：仅在精细指针设备生效 */
+@media (pointer: fine) {
+    .d-root.d-cursor-pc,
+    .d-root.d-cursor-pc * {
+        cursor: var(--d-pc-cursor) !important;
+    }
+
+    .d-root.d-cursor-ring,
+    .d-root.d-cursor-ring * {
+        cursor: none !important;
+    }
+}
+
+/* 通用工业风文字工具类 */
+.d-eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--d-text-muted);
+}
+
+.d-heading {
+    margin: 0;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    line-height: 1.16;
+    color: var(--d-text);
+}
+
+.d-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.d-rule-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--d-text-muted);
+    white-space: nowrap;
+}
+
+.d-rule-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--d-hairline);
+}
+
+/* 优雅的细滚动条 */
+.d-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.d-scroll::-webkit-scrollbar-track {
+    background: rgba(12, 16, 22, 0.45);
+}
+
+.d-scroll::-webkit-scrollbar-thumb {
+    background: rgba(215, 220, 224, 0.34);
+}
+
+.d-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(242, 242, 234, 0.62);
+}
+
+/* 减少动态系统偏好适配 */
+@media (prefers-reduced-motion: reduce) {
+    .d-root *,
+    .d-root *::before,
+    .d-root *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}

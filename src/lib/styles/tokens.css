@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Destiny UI · 设计令牌 (Design Tokens)
+   灵感源自《命运2》9.7.0.7 实机视觉语言，支持任意通用页面一键换肤
+   ========================================================================== */
+
+:root,
+.d-theme {
+    /* 字体与排印 */
+    --d-font-sans:
+        "Neue Haas Grotesk Display Pro", "Inter", "Helvetica Neue", "Segoe UI",
+        "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --d-font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+
+    /* 动态氛围主题色（可通过 props 或 CSS 变量覆盖） */
+    --d-mist: #7e838c;
+    --d-tint: #7d6d7c;
+    --d-accent: #f3cf71;
+    --d-accent-soft: rgba(243, 207, 113, 0.24);
+
+    /* 背景与毛玻璃层次 */
+    --d-bg-void: #101419;
+    --d-bg-canvas: #1b2026;
+    --d-bg-panel: rgba(22, 26, 32, 0.88);
+    --d-bg-panel-solid: #1a1f25;
+    --d-bg-elevated: rgba(30, 35, 42, 0.94);
+    --d-bg-bar: rgba(20, 24, 30, 0.92);
+    --d-bg-footer-bar: rgba(12, 15, 19, 0.9);
+    --d-bg-hover-subtle: rgba(255, 255, 255, 0.09);
+    --d-bg-invert: #f2f1ea;
+
+    /* 文字与层级 */
+    --d-text: #f3f2eb;
+    --d-text-muted: #c2c6c7;
+    --d-text-dim: #8c9398;
+    --d-text-invert: #161a1f;
+
+    /* 1px 极细线框 */
+    --d-hairline: rgba(228, 231, 226, 0.24);
+    --d-hairline-strong: rgba(242, 242, 234, 0.56);
+    --d-hairline-focus: #ffffff;
+
+    /* 品质与语义色彩 */
+    --d-rarity-exotic-bg: #7f682d;
+    --d-rarity-exotic-bar: #dfca76;
+    --d-rarity-legendary-bg: #533a66;
+    --d-rarity-legendary-bar: #9f79b5;
+    --d-rarity-artifact-bg: #2c5266;
+    --d-rarity-artifact-bar: #79b2cc;
+    --d-rarity-solar-bg: #9b4726;
+    --d-rarity-solar-bar: #f4ad62;
+    --d-rarity-neutral-bg: #323942;
+    --d-rarity-neutral-bar: #b9c2ca;
+
+    /* 数值增减与警示 */
+    --d-up: #87da8a;
+    --d-down: #ec7e77;
+    --d-masterwork: #e8cc74;
+    --d-danger-start: #a8423c;
+    --d-danger-end: #f6b29f;
+
+    /* 尺寸与间距 */
+    --d-banner-h: clamp(56px, 6vw, 76px);
+    --d-footer-h: 38px;
+    --d-tile-size: clamp(48px, min(5vw, 7.8vh), 76px);
+
+    /* 动效曲线与时长 */
+    --d-ease: cubic-bezier(0.16, 0.78, 0.26, 1);
+    /* The absolute frame starts at the padding edge: 1px button + 2px gap + 2px stroke. */
+    --d-frame-inset: -5px;
+    --d-ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+    --d-dur-fast: 120ms;
+    --d-dur-mid: 210ms;
+    --d-dur-slow: 340ms;
+
+    /* Z-Index 层级规范 */
+    --d-z-stage: 1;
+    --d-z-ui: 5;
+    --d-z-banner: 15;
+    --d-z-drawer: 35;
+    --d-z-modal: 45;
+    --d-z-flyout: 60;
+    --d-z-toast: 80;
+    --d-z-arrival: 90;
+    --d-z-cursor: 9999;
+
+    /* PC 9.7.0.7 实机锐利纯白三角指针 */
+    --d-pc-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='26' viewBox='0 0 24 26'%3E%3Cpath d='M2 2 L19 15.2 L10.2 15.8 L4.6 22.8 Z' fill='%23ffffff' stroke='%2312161b' stroke-width='1.4' stroke-linejoin='miter'/%3E%3C/svg%3E") 2 2, default;
+}
+
+/* 预设主题快捷类名 */
+.d-theme--twilight {
+    --d-mist: #887f8e;
+    --d-tint: #7b5f7a;
+}
+
+.d-theme--solar {
+    --d-mist: #998170;
+    --d-tint: #a85f3b;
+}
+
+.d-theme--stasis {
+    --d-mist: #748599;
+    --d-tint: #3e6485;
+}
+
+.d-theme--strand {
+    --d-mist: #748b7c;
+    --d-tint: #3f755a;
+}

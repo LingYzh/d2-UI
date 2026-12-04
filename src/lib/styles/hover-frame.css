@@ -1,0 +1,27 @@
+.d-btn:where(.d-btn--default, .d-btn--invert, .d-btn--danger, .d-btn--exotic)::after,
+:where(.fn-ui) .select-trigger::after {
+    content: "";
+    position: absolute;
+    inset: var(--d-frame-inset);
+    pointer-events: none;
+    background: var(--d-btn-frame, rgba(255, 255, 255, 0.42));
+    opacity: 0;
+
+    /* Two concentric rectangles keep the stroke 2px thick at every button width. */
+    --outer: 2px;
+    --inner: calc(var(--outer) + 2px);
+    --far-outer: calc(100% - var(--outer));
+    --far-inner: calc(100% - var(--inner));
+    clip-path: polygon(evenodd,
+        var(--outer) var(--outer), var(--far-outer) var(--outer),
+        var(--far-outer) var(--far-outer), var(--outer) var(--far-outer), var(--outer) var(--outer),
+        var(--inner) var(--inner), var(--far-inner) var(--inner),
+        var(--far-inner) var(--far-inner), var(--inner) var(--far-inner), var(--inner) var(--inner)
+    );
+    transition: clip-path 180ms ease-in-out, opacity 180ms ease-in-out;
+}
+
+:is(.d-btn, .select-trigger):not(:disabled):is(:hover, :focus-visible)::after {
+    --outer: 0px;
+    opacity: 1;
+}

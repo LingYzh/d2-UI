@@ -1,0 +1,81 @@
+// Dot coordinates are offsets from the shared pointer hotspot, in SVG units.
+export const cursorShapes = {
+    idle: {
+        label: "常态",
+        radius: 10.5,
+        echoRadius: 14.4,
+        echoOpacity: 0.3,
+        mistOpacity: 0.22,
+        coreRadius: 0.95,
+        coreOpacity: 0.48,
+        dots: [],
+    },
+    pointer: {
+        label: "可点击",
+        radius: 8.2,
+        echoRadius: 13.2,
+        echoOpacity: 0.56,
+        mistOpacity: 0.32,
+        coreRadius: 1.65,
+        coreOpacity: 1,
+        dots: [],
+    },
+    drag: {
+        label: "拖拽",
+        radius: 7.0,
+        echoRadius: 10.6,
+        echoOpacity: 0,
+        mistOpacity: 0.24,
+        coreRadius: 1.0,
+        coreOpacity: 0.72,
+        dots: [
+            { x: -12.6, y: 0, r: 1.35, o: 1 },
+            { x: 12.6, y: 0, r: 1.35, o: 1 },
+        ],
+    },
+    text: {
+        label: "文本",
+        radius: 4.5,
+        echoRadius: 9.0,
+        echoOpacity: 0,
+        mistOpacity: 0.18,
+        coreRadius: 0.95,
+        coreOpacity: 0.75,
+        dots: [
+            { x: 0, y: -12.2, r: 1.25, o: 0.95 },
+            { x: 0, y: 12.2, r: 1.25, o: 0.95 },
+            { x: 0, y: -8.4, r: 0.95, o: 0.78 },
+            { x: 0, y: 8.4, r: 0.95, o: 0.78 },
+        ],
+    },
+    disabled: {
+        label: "禁用",
+        radius: 8.8,
+        echoRadius: 11.4,
+        echoOpacity: 0,
+        mistOpacity: 0.08,
+        coreRadius: 1.1,
+        coreOpacity: 0.86,
+        dots: [
+            { x: -4.2, y: 4.2, r: 1.15, o: 0.92 },
+            { x: 4.2, y: -4.2, r: 1.15, o: 0.92 },
+        ],
+    },
+    cross: {
+        label: "框选",
+        radius: 7.4,
+        echoRadius: 11.6,
+        echoOpacity: 0,
+        mistOpacity: 0.2,
+        coreRadius: 1.1,
+        coreOpacity: 1,
+        dots: [
+            { x: -12.8, y: 0, r: 1.3, o: 1 },
+            { x: 12.8, y: 0, r: 1.3, o: 1 },
+            { x: 0, y: -12.8, r: 1.3, o: 1 },
+            { x: 0, y: 12.8, r: 1.3, o: 1 },
+        ],
+    },
+};
+
+export const cursorModes = Object.entries(cursorShapes).map(([value, { label }]) => ({ value, label }));
