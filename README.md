@@ -7,9 +7,15 @@ FrameNote 工作台使用独立的 Vue 入口 `destiny-ui/editor`。组件清单
 
 ## 在其他项目中安装
 
+在使用方项目的根目录运行以下命令，从默认分支取得源码并安装已构建的组件库。
+
 ```sh
-npm install git+ssh://git@github.com/LingYzh/d2-UI.git
+git clone git@github.com:LingYzh/d2-UI.git ../d2-UI
+cd ../d2-UI
+npm pack
 ```
+
+回到使用方项目根目录，运行 `npm install ../d2-UI/destiny-ui-1.1.0.tgz`。已有组件库克隆时可直接在该目录打包。
 
 仓库随附 ES 模块、UMD 和 CSS。通用组件从 `destiny-ui` 导入，编辑器组件从 `destiny-ui/editor` 导入。
 
